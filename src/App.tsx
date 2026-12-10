@@ -365,7 +365,18 @@ export default function Home() {
                 <span>TURN {String(moveNumber).padStart(2, '0')}</span>
                 <strong>{gameOver ? 'ゲーム終了' : `${teamNames[turn]}のターン`}</strong>
               </div>
-              {!gameOver && <p>{legal.size > 0 ? `置ける場所は ${legal.size}か所` : '置ける場所がありません'}</p>}
+              <div className="board-scores" aria-label="チームごとの枚数">
+                {(['black', 'white'] as const).map((color) => (
+                  <div className={`player ${turn === color && !gameOver ? 'active' : ''}`} key={color}>
+                    <div className={`mini-stone ${color}`} aria-hidden="true" />
+                    <div className="player-info">
+                      <small>{color === 'black' ? '先攻・黒' : '後攻・白'}</small>
+                      <span>{teamNames[color]}</span>
+                    </div>
+                    <strong>{counts[color]}<small>枚</small></strong>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="board" role="grid" aria-label="6×6のオセロ盤">
@@ -398,38 +409,20 @@ export default function Home() {
                 );
               }))}
             </div>
-            <div className="legend"><span><i className="legal-dot" />光っている番号を選べます</span><span><i className="neutral-dot" />単語は選ぶまで非公開</span></div>
-          </section>
-
-          <aside className="side-panel">
-            <section className="score-card">
-              <p className="card-label">SCORE</p>
-              <div className={`player black-player ${turn === 'black' && !gameOver ? 'active' : ''}`}>
-                <div className="mini-stone black" />
-                <div className="player-info"><small>先攻・黒</small><span>{teamNames.black}</span></div>
-                <strong>{counts.black}</strong>
-              </div>
-              <div className={`player white-player ${turn === 'white' && !gameOver ? 'active' : ''}`}>
-                <div className="mini-stone white" />
-                <div className="player-info"><small>後攻・白</small><span>{teamNames.white}</span></div>
-                <strong>{counts.white}</strong>
-              </div>
-              <div className="score-rule" />
-              <div className="remaining"><span>残りのコマ</span><strong>{counts.open}</strong></div>
-            </section>
-
-            <section className="action-card">
-              <div className="message" role="status" aria-live="polite"><span aria-hidden="true">✓</span><p>{gameOver ? result : notice}</p></div>
+            <div className="board-actions">
               <button className="pass-button" type="button" onClick={passTurn} disabled={gameOver || Boolean(selectedMove)}>
                 ターンをパス <b>→</b>
               </button>
               <button className="undo-button" type="button" onClick={undoLastAction} disabled={!previousState || Boolean(selectedMove)}>
                 ↶ 直前の判定を取り消す
               </button>
+            </div>
+            <div className="message" role="status" aria-live="polite"><span aria-hidden="true">✓</span><p>{gameOver ? result : notice}</p></div>
+            <div className="board-settings">
               <button className="reset-button" type="button" onClick={resetGame}>↻ はじめから</button>
               <button className="teams-button" type="button" onClick={editTeamNames}>チーム名を変更</button>
-            </section>
-          </aside>
+            </div>
+          </section>
         </div>
       </section>
 
