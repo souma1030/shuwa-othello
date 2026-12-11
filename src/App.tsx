@@ -15,7 +15,6 @@ type GameSnapshot = {
   turn: StoneColor;
   moveNumber: number;
   notice: string;
-  reviewWords: string[];
 };
 
 const SIZE = 6;
@@ -115,7 +114,6 @@ export default function Home() {
   const [notice, setNotice] = useState('先攻・黒チームの番です。表現する番号を選びましょう！');
   const [selectedMove, setSelectedMove] = useState<SelectedMove | null>(null);
   const [previousState, setPreviousState] = useState<GameSnapshot | null>(null);
-  const [reviewWords, setReviewWords] = useState<string[]>([]);
 
   const legal = useMemo(() => legalMoves(board, turn), [board, turn]);
   const otherLegal = useMemo(() => legalMoves(board, opponent(turn)), [board, turn]);
@@ -135,7 +133,6 @@ export default function Home() {
       turn,
       moveNumber,
       notice,
-      reviewWords,
     });
   }
 
@@ -186,7 +183,6 @@ export default function Home() {
     setFlipping(changed);
     window.setTimeout(() => setFlipping(new Set()), 620);
     setSelectedMove(null);
-    recordReviewWord(selectedMove.word);
     finishTurn(nextBoard, `正解！ ${flips.length}枚ひっくり返しました。`);
   }
 
@@ -202,12 +198,7 @@ export default function Home() {
     );
     setBoard(nextBoard);
     setSelectedMove(null);
-    recordReviewWord(selectedMove.word);
     finishTurn(nextBoard, `不正解。${teamNames[turn]}はパスしました。`);
-  }
-
-  function recordReviewWord(word: string) {
-    setReviewWords((words) => words.includes(word) ? words : [...words, word]);
   }
 
   function passTurn() {
@@ -222,14 +213,12 @@ export default function Home() {
     setTurn(previousState.turn);
     setMoveNumber(previousState.moveNumber);
     setNotice(previousState.notice);
-    setReviewWords(previousState.reviewWords);
     setFlipping(new Set());
     setSelectedMove(null);
     setPreviousState(null);
   }
 
   function resetGame() {
-    setReviewWords([]);
     setBoard(makeBoard(theme.words));
     setTurn('black');
     setMoveNumber(1);
@@ -240,7 +229,6 @@ export default function Home() {
   }
 
   function startGame(nextTheme: (typeof themes)[number]) {
-    setReviewWords([]);
     const names = {
       black: draftNames.black.trim() || defaultTeamNames.black,
       white: draftNames.white.trim() || defaultTeamNames.white,
@@ -394,16 +382,6 @@ export default function Home() {
               </div>
               <button className="play-again-button" type="button" onClick={resetGame}>もう一度最初から</button>
               <button className="teams-button result-theme-button" type="button" onClick={returnToThemeSelection}>テーマ選択画面へ</button>
-              <details className="result-review">
-                <summary>今日出た単語（{reviewWords.length}語）</summary>
-                {reviewWords.length > 0 ? (
-                  <ol>
-                    {theme.words.map((word, index) => reviewWords.includes(word) && (
-                      <li key={index} value={index + 1}>{word}</li>
-                    ))}
-                  </ol>
-                ) : <p>判定したお題はありません。</p>}
-              </details>
             </div>
           </section>
         </div>
