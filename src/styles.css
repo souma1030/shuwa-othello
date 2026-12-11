@@ -34,6 +34,7 @@ button { font: inherit; }
 .judge-disc { width: min(290px, 72vw); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; padding: 13%; background: linear-gradient(145deg, #e5e6e1, #b9bcb8); color: #52605f; box-shadow: inset -14px -18px 26px rgba(62,70,70,.23), inset 12px 12px 20px rgba(255,255,255,.7), 0 18px 30px rgba(3,13,27,.36); }
 .judge-disc span { font-size: clamp(30px, 5vw, 48px); font-weight: 900; line-height: 1; letter-spacing: -.08em; white-space: nowrap; }
 .judge-disc span.long-word { font-size: clamp(20px, 3.5vw, 28px); letter-spacing: -.12em; }
+.judge-disc { grid-template-columns: minmax(0, 1fr); padding: 0; }
 .judge-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .judge-actions button { min-height: 72px; border: 0; border-radius: 16px; color: white; font-size: 20px; font-weight: 900; cursor: pointer; transition: .15s; }
 .judge-correct { background: #238b72; box-shadow: 0 5px 0 #12604f; }
@@ -107,9 +108,9 @@ button { font: inherit; }
 .square::before { content: ""; position: absolute; inset: 0; border-right: 1px solid rgba(8,79,69,.32); border-bottom: 1px solid rgba(8,79,69,.32); }
 .disc { width: 86%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; line-height: 1.1; padding: 8%; position: relative; transform-style: preserve-3d; transition: transform .2s, filter .2s; }
 .disc-number { font: 900 clamp(15px, 2vw, 25px)/1 var(--font-archivo); letter-spacing: -.03em; position: relative; z-index: 1; }
-.revealed-label { width: 100%; display: grid; place-items: center; gap: 3px; position: relative; z-index: 1; }
+.revealed-label { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; gap: 3px; position: relative; z-index: 1; }
 .revealed-label strong { font: 900 clamp(14px, 1.8vw, 23px)/1 var(--font-archivo); }
-.revealed-label > span { max-width: 112%; font-size: clamp(7px, 1.05vw, 13px); font-weight: 900; line-height: 1; letter-spacing: -.08em; white-space: nowrap; }
+.revealed-label > span { font-size: clamp(7px, 1.05vw, 13px); font-weight: 900; line-height: 1; letter-spacing: -.08em; white-space: nowrap; }
 .revealed-label > span.long-word { font-size: clamp(5px, .78vw, 9px); letter-spacing: -.13em; }
 .disc.neutral { background: linear-gradient(145deg, #e5e6e1, #b9bcb8); color: #52605f; box-shadow: inset -5px -7px 10px rgba(62,70,70,.23), inset 4px 4px 7px rgba(255,255,255,.7), 0 4px 5px rgba(11,70,63,.28); }
 .disc.black { background: radial-gradient(circle at 35% 28%, #39485e, #111e31 68%); color: white; box-shadow: inset -6px -7px 10px rgba(0,0,0,.4), inset 4px 4px 7px rgba(255,255,255,.13), 0 4px 6px rgba(2,39,35,.42); }
@@ -226,6 +227,23 @@ footer p { font-size: 13px; font-weight: 700; }
   .board-panel .message p { font-size: 12px; line-height: 1.5; }
   .board-settings > button { padding-block: 6px 0; }
 }
+
+.theme-kyoto { --theme-scene: url('./kyoto.webp'); --theme-tint: #754d3c; }
+.theme-kobe { --theme-scene: url('./kobe.webp'); --theme-tint: #28536c; }
+.game-theme .hero {
+  background: linear-gradient(180deg, rgba(247,242,232,.92), rgba(247,242,232,.42)), var(--theme-scene) center / cover no-repeat;
+}
+.theme-dialog { max-height: calc(100dvh - 40px); overflow: auto; }
+.theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-block: 18px 10px; }
+.theme-option {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px;
+  min-height: 145px; padding: 13px; border: 0; border-radius: 12px; color: #fff; text-align: left;
+  background: linear-gradient(transparent, rgba(16,35,63,.95)), var(--theme-scene) center / cover no-repeat var(--theme-tint);
+  cursor: pointer;
+}
+.theme-option span { font-size: 12px; }
+.theme-option:disabled { cursor: default; }
+.theme-option:focus-visible { outline: 3px solid #176d63; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

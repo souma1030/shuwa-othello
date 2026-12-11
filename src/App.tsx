@@ -23,7 +23,7 @@ const directions = [-1, 0, 1]
   .flatMap((row) => [-1, 0, 1].map((col) => [row, col] as const))
   .filter(([row, col]) => row !== 0 || col !== 0);
 
-const words = [
+const kyotoWords = [
   '河原町', 'キリン', 'インターネット', 'イルミネーション', '京都', '宇治',
   '料理', '本', '韓国', '母', 'トナカイ', 'キャンパス',
   'パソコン', '雪', '花', '1時限目',
@@ -32,7 +32,12 @@ const words = [
   '祇園', 'レポート', 'コンビニ', '飛行機', '字幕', '出町柳',
 ];
 
-function makeBoard(): Cell[][] {
+const themes = [
+  { id: 'kyoto', name: '京都大学編', words: kyotoWords },
+  { id: 'kobe', name: '神戸大学編', words: null },
+];
+
+function makeBoard(words: readonly string[]): Cell[][] {
   let wordIndex = 0;
   return Array.from({ length: SIZE }, (_, row) =>
     Array.from({ length: SIZE }, (_, col) => {
@@ -88,7 +93,9 @@ function legalMoves(board: Cell[][], turn: StoneColor) {
 }
 
 export default function Home() {
-  const [board, setBoard] = useState<Cell[][]>(() => makeBoard());
+  const [board, setBoard] = useState<Cell[][]>(() => makeBoard(kyotoWords));
+  const [theme, setTheme] = useState(themes[0]);
+  const [choosingTheme, setChoosingTheme] = useState(false);
   const [turn, setTurn] = useState<StoneColor>('black');
   const [moveNumber, setMoveNumber] = useState(1);
   const [flipping, setFlipping] = useState<Set<string>>(new Set());
@@ -203,7 +210,7 @@ export default function Home() {
   }
 
   function resetGame() {
-    setBoard(makeBoard());
+    setBoard(makeBoard(theme.words ?? kyotoWords));
     setTurn('black');
     setMoveNumber(1);
     setFlipping(new Set());
@@ -212,14 +219,16 @@ export default function Home() {
     setNotice(`新しいゲームを始めました。${teamNames.black}の番です！`);
   }
 
-  function startGame() {
+  function startGame(nextTheme: (typeof themes)[number]) {
+    if (!nextTheme.words) return;
     const names = {
       black: draftNames.black.trim() || defaultTeamNames.black,
       white: draftNames.white.trim() || defaultTeamNames.white,
     };
     setTeamNames(names);
     setDraftNames(names);
-    setBoard(makeBoard());
+    setTheme(nextTheme);
+    setBoard(makeBoard(nextTheme.words));
     setTurn('black');
     setMoveNumber(1);
     setFlipping(new Set());
@@ -227,20 +236,22 @@ export default function Home() {
     setPreviousState(null);
     setNotice(`${names.black}の番です。表現する番号を選びましょう！`);
     setGameStarted(true);
+    setChoosingTheme(false);
   }
 
   function editTeamNames() {
     setDraftNames(teamNames);
     setSelectedMove(null);
     setGameStarted(false);
+    setChoosingTheme(false);
   }
 
   const winnerColor: StoneColor | null = counts.black === counts.white ? null : (counts.black > counts.white ? 'black' : 'white');
   const result = winnerColor ? `${teamNames[winnerColor]}の勝ち！` : '引き分けです！';
 
   return (
-    <main>
-      {!gameStarted && (
+    <main className={gameStarted ? `game-theme theme-${theme.id}` : undefined}>
+      {!gameStarted && !choosingTheme && (
         <div className="setup-overlay">
           <section className="setup-dialog" role="dialog" aria-modal="true" aria-labelledby="setup-title">
             <p className="setup-label">GAME SETUP</p>
@@ -268,7 +279,25 @@ export default function Home() {
                 />
               </label>
             </div>
-            <button className="start-button" type="button" onClick={startGame}>このチームで始める <b>→</b></button>
+            <button className="start-button" type="button" onClick={() => setChoosingTheme(true)}>テーマを選ぶ</button>
+          </section>
+        </div>
+      )}
+
+      {choosingTheme && (
+        <div className="setup-overlay">
+          <section className="setup-dialog theme-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-title">
+            <h2 id="theme-title">テーマを選ぶ</h2>
+            <div className="theme-options">
+              {themes.map((option) => (
+                <button key={option.id} className={`theme-option theme-${option.id}`}
+                  type="button" disabled={!option.words} onClick={() => startGame(option)}>
+                  <strong>{option.name}</strong>
+                  {!option.words && <span>準備中</span>}
+                </button>
+              ))}
+            </div>
+            <button className="teams-button" type="button" onClick={() => setChoosingTheme(false)}>チーム名の入力に戻る</button>
           </section>
         </div>
       )}
