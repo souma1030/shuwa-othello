@@ -211,8 +211,9 @@ footer p { font-size: 13px; font-weight: 700; }
   .intro h1 br { display: none; }
   .intro h1 em { margin-inline-start: .25em; }
   .intro > p:last-child { margin-top: 8px; font-size: 13px; line-height: 1.5; }
-  .game-layout { max-width: min(920px, max(340px, calc(100dvh - 310px))); }
+  .game-layout { max-width: clamp(620px, calc(100dvh - 370px), 920px); }
   .board-panel { padding: 12px; }
+  .board-panel .board { width: clamp(250px, calc(100dvh - 390px), 100%); margin-inline: auto; }
   .turn-banner { gap: 8px; padding: 0 0 8px; }
   .turn-banner strong { font-size: 16px; }
   .board-scores { flex: 1 1 250px; width: auto; max-width: 430px; }
