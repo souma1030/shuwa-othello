@@ -245,6 +245,24 @@ footer p { font-size: 13px; font-weight: 700; }
 .theme-option:disabled { cursor: default; }
 .theme-option:focus-visible { outline: 3px solid #176d63; outline-offset: 3px; }
 
+@media (min-width: 901px) {
+  .theme-overlay { padding: 0; }
+  .theme-dialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    padding: clamp(18px, 3vw, 44px);
+    display: grid;
+    grid-template-rows: auto minmax(145px, 1fr) auto;
+    gap: clamp(12px, 2vw, 24px);
+  }
+  .theme-options { margin: 0; gap: clamp(12px, 2vw, 24px); }
+  .theme-option { padding: clamp(20px, 4vw, 56px); border-radius: 20px; font-size: clamp(24px, 3.5vw, 52px); }
+  .theme-option span { font-size: 16px; }
+  .theme-dialog .teams-button { justify-self: start; width: auto; padding: 8px 0; font-size: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

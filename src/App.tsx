@@ -32,9 +32,18 @@ const kyotoWords = [
   '祇園', 'レポート', 'コンビニ', '飛行機', '字幕', '出町柳',
 ];
 
+const kobeWords = [
+  '三宮', '元町', 'ポートタワー', '灘', '御影', '六甲',
+  '岡本', '阪急', '坂', 'ゼミ', '図書館', '夜景',
+  '神戸', 'サークル', '研究室', '須磨',
+  '兵庫', '教養', 'LINE', '垂水',
+  'イノシシ', 'JR', 'Wi-Fi', 'Zoom', 'スタバ', '卒業式',
+  'ハーバーランド', 'システム', 'インターンシップ', 'Instagram', '阪神', 'メリケンパーク',
+];
+
 const themes = [
   { id: 'kyoto', name: '京都大学編', words: kyotoWords },
-  { id: 'kobe', name: '神戸大学編', words: null },
+  { id: 'kobe', name: '神戸大学編', words: kobeWords },
 ];
 
 function makeBoard(words: readonly string[]): Cell[][] {
@@ -210,7 +219,7 @@ export default function Home() {
   }
 
   function resetGame() {
-    setBoard(makeBoard(theme.words ?? kyotoWords));
+    setBoard(makeBoard(theme.words));
     setTurn('black');
     setMoveNumber(1);
     setFlipping(new Set());
@@ -220,7 +229,6 @@ export default function Home() {
   }
 
   function startGame(nextTheme: (typeof themes)[number]) {
-    if (!nextTheme.words) return;
     const names = {
       black: draftNames.black.trim() || defaultTeamNames.black,
       white: draftNames.white.trim() || defaultTeamNames.white,
@@ -285,15 +293,14 @@ export default function Home() {
       )}
 
       {choosingTheme && (
-        <div className="setup-overlay">
+        <div className="setup-overlay theme-overlay">
           <section className="setup-dialog theme-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-title">
             <h2 id="theme-title">テーマを選ぶ</h2>
             <div className="theme-options">
               {themes.map((option) => (
                 <button key={option.id} className={`theme-option theme-${option.id}`}
-                  type="button" disabled={!option.words} onClick={() => startGame(option)}>
+                  type="button" onClick={() => startGame(option)}>
                   <strong>{option.name}</strong>
-                  {!option.words && <span>準備中</span>}
                 </button>
               ))}
             </div>
