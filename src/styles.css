@@ -203,6 +203,29 @@ footer p { font-size: 13px; font-weight: 700; }
   .square.legal .disc { outline-width: 2px; outline-offset: 1px; }
   footer { padding: 0 20px; }
 }
+@media (min-width: 901px) {
+  .hero { padding-block: 14px 24px; }
+  .intro { max-width: none; margin: 0 auto 12px; text-align: center; }
+  .intro .eyebrow { display: none; }
+  .intro h1 { font-size: clamp(24px, 2.6vw, 36px); }
+  .intro h1 br { display: none; }
+  .intro h1 em { margin-inline-start: .25em; }
+  .intro > p:last-child { margin-top: 8px; font-size: 13px; line-height: 1.5; }
+  .game-layout { max-width: min(920px, max(340px, calc(100dvh - 310px))); }
+  .board-panel { padding: 12px; }
+  .turn-banner { gap: 8px; padding: 0 0 8px; }
+  .turn-banner strong { font-size: 16px; }
+  .board-scores { flex: 1 1 250px; width: auto; max-width: 430px; }
+  .board-scores .player { grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; padding: 4px; }
+  .board-scores .mini-stone { width: 18px; height: 18px; }
+  .board-scores .player-info span { font-size: 12px; }
+  .board-actions { margin: 14px 0 8px; }
+  .board-actions > button { min-height: 42px; padding-block: 6px; }
+  .board-panel .message { padding: 6px 10px; align-items: center; }
+  .board-panel .message p { font-size: 12px; line-height: 1.5; }
+  .board-settings > button { padding-block: 6px 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
