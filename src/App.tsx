@@ -254,6 +254,13 @@ export default function Home() {
     setChoosingTheme(false);
   }
 
+  function returnToThemeSelection() {
+    setDraftNames(teamNames);
+    setSelectedMove(null);
+    setGameStarted(false);
+    setChoosingTheme(true);
+  }
+
   const winnerColor: StoneColor | null = counts.black === counts.white ? null : (counts.black > counts.white ? 'black' : 'white');
   const result = winnerColor ? `${teamNames[winnerColor]}の勝ち！` : '引き分けです！';
 
@@ -373,6 +380,7 @@ export default function Home() {
                 </div>
               </div>
               <button className="play-again-button" type="button" onClick={resetGame}>もう一度最初から</button>
+              <button className="teams-button result-theme-button" type="button" onClick={returnToThemeSelection}>テーマ選択画面へ</button>
             </div>
           </section>
         </div>
@@ -457,6 +465,7 @@ export default function Home() {
             <div className="board-settings">
               <button className="reset-button" type="button" onClick={resetGame}>↻ はじめから</button>
               <button className="teams-button" type="button" onClick={editTeamNames}>チーム名を変更</button>
+              <button className="teams-button" type="button" onClick={returnToThemeSelection}>テーマ選択画面へ</button>
             </div>
           </section>
         </div>

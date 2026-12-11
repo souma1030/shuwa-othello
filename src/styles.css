@@ -150,6 +150,8 @@ button { font: inherit; }
 .reset-button:hover { color: var(--coral); }
 .teams-button { width: 100%; border: 0; background: transparent; color: #8b939d; padding: 7px 0 2px; cursor: pointer; font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .teams-button:hover { color: var(--coral); }
+.result-theme-button { margin-top: 12px; font-size: 14px; }
+.board-settings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 
 footer { min-height: 94px; background: var(--ink); color: white; padding: 0 max(28px, calc((100vw - 1200px) / 2)); display: flex; justify-content: space-between; align-items: center; }
 footer span { color: #64738a; font: 700 11px var(--font-archivo); letter-spacing: .18em; }
